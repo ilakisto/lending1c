@@ -1,0 +1,675 @@
+body {
+    width: 100vw;
+    margin: 0 auto;
+    overflow-x: hidden;
+    background-color: #FFFAE9;
+    color: #0E234F;
+    font-family: "Inter", Arial, sans-serif;
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+    display: block;
+}
+
+/* ПЕРВЫЙ ЭКРАН */
+.hero {
+    position: relative;
+    height: 56.94vw;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero img {
+    position: absolute;
+    top: -22.22vw;
+    pointer-events: none;
+}
+
+.matreshka-1 { left: 4.17vw;   width: 16.67vw; animation: fall-right 7.7s -2.4s linear infinite; }
+.minichel-1  { left: 22.92vw;  width: 9.03vw; animation: fall-left  9.1s -2.4s linear infinite; }
+.kukla1      { left: 47.92vw;  width: 25vw; animation: fall-right 7s -1.8s linear infinite; }
+.bear1-1     { left: 81.6vw; width: 18.75vw; animation: fall-left  8.4s -2.5s linear infinite; }
+.bluebear-1  { left: 29.51vw;  width: 13.89vw; animation: fall-right 6.3s -2.4s linear infinite; z-index: 2; }
+.minichel-2  { left: 63.89vw;  width: 11.81vw; animation: fall-left  9.8s -3.9s linear infinite; }
+.bear1-2     { left: 8.68vw;  width: 22.22vw; animation: fall-right 8.4s -5.4s linear infinite; z-index: 2; }
+.matreshka-2 { left: 52.08vw;  width: 15.28vw; animation: fall-right 7s -4.3s linear infinite; z-index: 2; }
+.bluebear-2  { left: 80.21vw; width: 13.89vw; animation: fall-left  7.7s -6.1s linear infinite; }
+
+@keyframes fall-right {
+    from { transform: translateY(0) rotate(0deg); }
+    to   { transform: translateY(86.11vw) rotate(45deg); }
+}
+
+@keyframes fall-left {
+    from { transform: translateY(0) rotate(0deg); }
+    to   { transform: translateY(86.11vw) rotate(-45deg); }
+}
+
+.title {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 3.12vw;
+    font-family: "Alumni Sans", "Arial Narrow", sans-serif;
+    font-weight: 700;
+    font-size: 17.36vw;
+    line-height: 1;
+    text-transform: uppercase;
+    cursor: default;
+    user-select: none;
+}
+
+.word {
+    display: flex;
+}
+
+.word span {
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.3, 2.2, 0.5, 1), color 0.2s;
+}
+
+.title .green  { color: #1A7A33; }
+.title .red    { color: #B92B2A; }
+.title .yellow { color: #E1D741; }
+.title .blue   { color: #0E234F; }
+
+
+.word span:hover {
+    transform: translateY(-1.74vw);
+}
+
+.word span:nth-child(even):hover {
+    transform: translateY(1.74vw);
+}
+
+.title .green:hover  { color: #B92B2A; }
+.title .red:hover    { color: #E1D741; }
+.title .yellow:hover { color: #1A7A33; }
+.title .blue:hover   { color: #B92B2A; }
+
+/* БЕГУЩИЕ СТРОКИ ОБЕ */
+.line {
+    width: 100vw;
+    margin-left: calc(50% - 50vw); 
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 1.39vw 0;
+    color: #FFFAE9;
+    font-size: 2.36vw;
+    line-height: 1;
+}
+
+.green-line { background-color: #1A7A33; }
+.blue-line  { background-color: #0E234F; }
+
+
+.track {
+    display: flex;
+    width: max-content;
+    animation: run 20s linear infinite;
+}
+
+.track span {
+    padding-right: 4.17vw;
+}
+
+@keyframes run {
+    to { transform: translateX(-50%); }
+}
+
+/* ЭКРАН 2 */
+
+.about {
+    position: relative;
+    height: 48.45vw;
+}
+
+.notes {
+    position: absolute;
+    left: 1.71vw;
+    top: 20.1vw;
+    z-index: 1;
+}
+
+.note-yellow,
+.note-red {
+    box-sizing: border-box;
+    padding: 1.4vw 1.79vw;
+    font-size: 2.08vw;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+}
+
+.note-yellow {
+    width: 37.03vw;
+    height: 10.29vw;
+    background-color: #E1D741;
+}
+
+.note-red {
+    width: 41.97vw;
+    height: 10.25vw;
+    margin-top: 3.88vw;
+    background-color: #B92B2A;
+    color: #FFFAE9;
+}
+
+.sandbox {
+    position: absolute;
+    inset: 0;
+}
+
+.sandbox img {
+    position: absolute;
+}
+
+.sand     { left: 41.15vw; top: 6.99vw;  width: 58.46vw; }
+.osel     { left: 56.68vw; top: 13.39vw; width: 7.76vw; }
+.mouse    { left: 65.02vw; top: 18.44vw; width: 5.05vw; }
+.cat      { left: 62.6vw;  top: 4.9vw;   width: 11.2vw; }
+.sheep    { left: 74.5vw;  top: 6.7vw;   width: 11vw; }
+.rabbit   { left: 69.41vw; top: 18.94vw; width: 17.86vw; }
+.cow      { left: 59.2vw;  top: 26.59vw; width: 12.62vw; }
+.kukla2   { left: 44.91vw; top: 11.02vw; width: 13.35vw; }
+.whitedog { left: 88.4vw;  top: 12.3vw;  width: 10.6vw; }
+.browndog { left: 85.6vw;  top: 25.4vw;  width: 11.6vw; }
+
+.sandbox img:not(.sand) {
+    transform-origin: 50% 100%;
+    animation: wiggle-1 3s ease-in-out infinite;
+    transition: opacity 2.5s ease-in;
+}
+
+.sandbox img:not(.sand):hover {
+    opacity: 0;
+    transition: opacity 0.4s ease-out;
+}
+
+.sandbox img.kukla2   { animation: wiggle-1 3.1s ease-in-out -0.4s infinite; }
+.sandbox img.osel     { animation: wiggle-2 4.3s ease-in-out -1.2s infinite; }
+.sandbox img.cat      { animation: wiggle-3 2.7s ease-in-out -2s   infinite; }
+.sandbox img.mouse    { animation: wiggle-4 1.9s ease-in-out -0.8s infinite; }
+.sandbox img.sheep    { animation: wiggle-2 3.7s ease-in-out -2.9s infinite reverse; }
+.sandbox img.rabbit   { animation: wiggle-3 4.6s ease-in-out -1.5s infinite reverse; }
+.sandbox img.cow      { animation: wiggle-4 3.3s ease-in-out -0.2s infinite reverse; }
+.sandbox img.whitedog { animation: wiggle-1 2.4s ease-in-out -1.9s infinite reverse; }
+.sandbox img.browndog { animation: wiggle-2 3.9s ease-in-out -3.1s infinite; }
+
+@keyframes wiggle-1 {
+    0%, 100% { transform: rotate(0deg) translate(0, 0); }
+    20%      { transform: rotate(-4deg) translate(-0.2vw, -0.3vw); }
+    55%      { transform: rotate(2deg) translate(0.1vw, 0); }
+    80%      { transform: rotate(-1deg) translate(0, -0.15vw); }
+}
+
+@keyframes wiggle-2 {
+    0%, 100% { transform: rotate(1deg) translate(0, 0); }
+    35%      { transform: rotate(5deg) translate(0.25vw, -0.2vw); }
+    60%      { transform: rotate(-2deg) translate(-0.1vw, -0.4vw); }
+}
+
+@keyframes wiggle-3 {
+    0%, 100% { transform: rotate(-1deg) translate(0, 0); }
+    15%      { transform: rotate(3deg) translate(0, -0.35vw); }
+    45%      { transform: rotate(-3deg) translate(-0.15vw, 0); }
+    70%      { transform: rotate(1.5deg) translate(0.2vw, -0.1vw); }
+}
+
+@keyframes wiggle-4 {
+    0%, 100% { transform: rotate(0deg) translate(0, 0); }
+    25%      { transform: rotate(-6deg) translate(-0.1vw, -0.2vw); }
+    40%      { transform: rotate(4deg) translate(0, -0.3vw); }
+    75%      { transform: rotate(-2deg) translate(0.1vw, 0); }
+}
+
+/* ЭКРАН 3 */
+.friends {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 32.29vw 32.29vw;
+    margin: 2.64vw 1.88vw 0;
+}
+
+.cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.green-cell { background-color: #1A7A33; animation: green-to-red 1.6s ease-in-out infinite; }
+.red-cell   { background-color: #B92B2A; animation: red-to-green 1.6s ease-in-out infinite; }
+
+@keyframes green-to-red {
+    0%, 40%   { background-color: #1A7A33; }
+    50%, 90%  { background-color: #B92B2A; }
+    100%      { background-color: #1A7A33; }
+}
+
+@keyframes red-to-green {
+    0%, 40%   { background-color: #B92B2A; }
+    50%, 90%  { background-color: #1A7A33; }
+    100%      { background-color: #B92B2A; }
+}
+
+.cell img {
+    max-height: 90%;
+    max-width: 85%;
+}
+
+
+.flip {
+    scale: -1 1;
+}
+
+
+.whorse {
+    transform-origin: 50% 100%;
+    animation: rock-settle 1.8s ease-out;
+}
+
+.cell:hover .whorse {
+    animation: rock 1.2s ease-in-out infinite;
+}
+
+@keyframes rock {
+    0%, 100% { transform: rotate(0deg); }
+    25%      { transform: rotate(-8deg); }
+    75%      { transform: rotate(8deg); }
+}
+
+@keyframes rock-settle {
+    0%   { transform: rotate(0deg); }
+    15%  { transform: rotate(7deg); }
+    35%  { transform: rotate(-5deg); }
+    55%  { transform: rotate(3deg); }
+    75%  { transform: rotate(-1.5deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.cell:hover .barashek {
+    animation: mirror 0.8s steps(1) infinite;
+}
+
+@keyframes mirror {
+    0%, 100% { transform: scaleX(1); }
+    50%      { transform: scaleX(-1); }
+}
+
+.cell:hover .kukla3 {
+    animation: walk 1.6s ease-in-out infinite;
+}
+
+@keyframes walk {
+    0%, 100% { transform: translateX(0); }
+    25%      { transform: translateX(-15%); }
+    75%      { transform: translateX(15%); }
+}
+
+.friends-text {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: center;
+    color: #FFFAE9;
+    font-family: "Alumni Sans";
+    font-weight: 600;
+    font-size: 3.8vw;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* ЭКРАН 4 */
+.sizes {
+    margin: 4.17vw 1.88vw 0;
+    text-align: center;
+    font-family: "Alumni Sans";
+    font-weight: 600;
+    line-height: 1;
+}
+
+.bar-blue,
+.bar-yellow {
+    padding: 1.53vw 0;
+    font-size: 3.61vw;
+}
+
+.bar-blue {
+    background-color: #0E234F;
+    color: #FFFAE9;
+}
+
+.bar-yellow {
+    background-color: #E1D741;
+}
+
+.big-blue,
+.big-yellow {
+    text-transform: uppercase;
+}
+
+.big-blue {
+    margin: 3.47vw 0 2.78vw;
+    font-size: 15.97vw;
+}
+
+.big-yellow {
+    margin-top: 2.08vw;
+    font-size: 18.75vw;
+    color: #E1D741;
+}
+
+.big-blue span,
+.big-yellow span {
+    display: inline-block;
+    transition: scale 0.6s ease-in-out, letter-spacing 0.6s ease-in-out, margin 0.6s ease-in-out;
+}
+
+.big-blue span {
+    animation: pulse-grow 1.6s ease-in-out infinite;
+}
+
+.big-blue:hover span {
+    animation-play-state: paused;
+    scale: 0.23;
+}
+
+.big-yellow span {
+    animation: pulse-shrink 1.6s ease-in-out infinite;
+}
+
+.big-yellow:hover span {
+    animation-play-state: paused;
+    scale: 1.25;
+    letter-spacing: 0.06em;
+    margin-right: -0.06em;
+}
+
+@keyframes pulse-grow {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.08); }
+}
+
+@keyframes pulse-shrink {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(0.9); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .big-blue span,
+    .big-yellow span {
+        animation: none;
+    }
+}
+
+/* СОБАЧКИ */
+.dogs {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-top: 10.42vw;
+    overflow: hidden;
+}
+
+.dogs-track {
+    display: flex;
+    align-items: flex-end;
+    width: max-content;
+    animation: dogs-ride 12s linear infinite;
+}
+
+.dogs-track img {
+    width: 23vw;
+    margin-right: 2vw;
+}
+
+@keyframes dogs-ride {
+    from { transform: translateX(-50%); }
+    to   { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dogs-track {
+        animation: none;
+    }
+}
+
+/* ЭКРАН 5 или это 6*/
+.care {
+    position: relative;
+    height: 72.92vw;
+    margin-top: 5.56vw;
+}
+
+.frame {
+    position: absolute;
+    left: 5.21vw;
+    top: 9.72vw;
+    width: 52.78vw;
+    height: 38.89vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.frame-box {
+    position: relative;
+    --d: 5.9vw;
+    --gap: 3.25vw;
+    --shift: 1.6vw;
+    --spread: 0.45vw;
+}
+
+.frame-squares {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.sq {
+    position: absolute;
+    width: var(--d);
+    height: var(--d);
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    --dx: 0;
+    --dy: 0;
+}
+
+.sq::before {
+    content: "";
+    position: absolute;
+    inset: 14.65%; 
+    background-color: #B92B2A;
+    transform: rotate(45deg);
+    transition: transform 0.3s ease;
+}
+
+.sq:hover::before {
+    transform: translate(var(--dx), var(--dy)) rotate(45deg) scale(0.8);
+}
+
+.sq-top,
+.sq-bottom {
+    left: calc(50% + var(--i) * var(--d));
+}
+
+.sq-top {
+    top: calc(-1 * var(--gap));
+    --dx: calc(var(--i) * var(--spread));
+    --dy: calc(-1 * var(--shift));
+}
+
+.sq-bottom {
+    top: calc(100% + var(--gap));
+    --dx: calc(var(--i) * var(--spread));
+    --dy: var(--shift);
+}
+
+.sq-left,
+.sq-right {
+    top: calc(50% + var(--i) * var(--d));
+}
+
+.sq-left {
+    left: calc(-1 * var(--gap));
+    --dx: calc(-1 * var(--shift));
+    --dy: calc(var(--i) * var(--spread) * 2);
+}
+
+.sq-right {
+    left: calc(100% + var(--gap));
+    --dx: var(--shift);
+    --dy: calc(var(--i) * var(--spread) * 2);
+}
+
+.frame p {
+    width: 37.15vw;
+    padding: 1.53vw 1.81vw;
+    background-color: #1A7A33;
+    color: #FFFAE9;
+    font-size: 1.81vw;
+    line-height: 1.3;
+}
+
+.red-bear {
+    position: absolute;
+    left: 63.89vw;
+    top: 8.33vw;
+    width: 29.17vw;
+    height: 47.22vw;
+}
+
+.red-bear img {
+    position: absolute;
+}
+
+.red-bear .oldbear,
+.red-bear .newbear {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.red-bear .oldbear { width: 31.39vw; animation: old-bear 8.25s linear infinite; }
+.red-bear .newbear { top: 3vw; width: 28vw; opacity: 0; animation: new-bear 8.25s linear infinite; }
+
+@keyframes old-bear {
+    0%, 55.15% { opacity: 1; }
+    62.42%, 92.73% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes new-bear {
+    0%, 55.15% { opacity: 0; }
+    62.42%, 92.73% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.red-bear img:not(.oldbear):not(.newbear) {
+    opacity: 0;
+    animation-duration: 8.25s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+.red-bear .ear1 { animation-name: part-ear1; }
+.red-bear .head { animation-name: part-head; }
+.red-bear .ear2 { animation-name: part-ear2; }
+.red-bear .belly { animation-name: part-belly; }
+.red-bear .hand1 { animation-name: part-hand1; }
+.red-bear .hand2 { animation-name: part-hand2; }
+.red-bear .leggs { animation-name: part-leggs; }
+
+@keyframes part-ear1 {
+    0%, 18.18% { opacity: 0; transform: scale(0.4); animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+    22.42%, 62.42% { opacity: 1; transform: scale(1); animation-timing-function: ease; }
+    66.67%, 100% { opacity: 0; transform: scale(0.4); }
+}
+
+@keyframes part-head {
+    0%, 22.42% { opacity: 0; transform: scale(0.4); animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+    26.67%, 62.42% { opacity: 1; transform: scale(1); animation-timing-function: ease; }
+    66.67%, 100% { opacity: 0; transform: scale(0.4); }
+}
+
+@keyframes part-ear2 {
+    0%, 26.67% { opacity: 0; transform: scale(0.4); animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+    30.91%, 62.42% { opacity: 1; transform: scale(1); animation-timing-function: ease; }
+    66.67%, 100% { opacity: 0; transform: scale(0.4); }
+}
+
+@keyframes part-belly {
+    0%, 30.91% { opacity: 0; transform: scale(0.4); animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+    35.15%, 62.42% { opacity: 1; transform: scale(1); animation-timing-function: ease; }
+    66.67%, 100% { opacity: 0; transform: scale(0.4); }
+}
+
+@keyframes part-hand1 {
+    0%, 35.15% { opacity: 0; transform: scale(0.4); animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+    39.39%, 62.42% { opacity: 1; transform: scale(1); animation-timing-function: ease; }
+    66.67%, 100% { opacity: 0; transform: scale(0.4); }
+}
+
+@keyframes part-hand2 {
+    0%, 39.39% { opacity: 0; transform: scale(0.4); animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+    43.64%, 62.42% { opacity: 1; transform: scale(1); animation-timing-function: ease; }
+    66.67%, 100% { opacity: 0; transform: scale(0.4); }
+}
+
+@keyframes part-leggs {
+    0%, 43.64% { opacity: 0; transform: scale(0.4); animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+    47.88%, 62.42% { opacity: 1; transform: scale(1); animation-timing-function: ease; }
+    66.67%, 100% { opacity: 0; transform: scale(0.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .red-bear img { animation: none !important; }
+    .red-bear .oldbear { opacity: 0; }
+    .red-bear .newbear { opacity: 1; }
+}
+
+.ear1  { left: 6.5vw; top: 2.4vw;  width: 4.03vw; }
+.ear2  { left: 18.61vw; top: 3vw;   width: 5.83vw; z-index: 1; }
+.head  { left: 6.11vw;  top: 2.65vw;  width: 16.88vw; }
+.hand1 { left: 0;     top: 17.5vw; width: 8.19vw; }
+.hand2 { left: 20.14vw; top: 14.7vw; width: 9.1vw; }
+.belly { left: 5.9vw;  top: 17vw; width: 17.22vw; }
+.leggs { left: 5.5vw;  top: 30vw; width: 17.29vw; }
+
+/* ПОДВАЛ  */
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 20.83vw;
+    padding: 0 1.39vw;
+    background-color: #E1D741;
+}
+
+.footer img {
+    height: 18.06vw;
+    animation: pups-spin 4s linear infinite;
+}
+
+.footer img:last-child {
+    animation-direction: reverse;
+}
+
+@keyframes pups-spin {
+    from { transform: perspective(69.44vw) rotateY(0deg); }
+    to   { transform: perspective(69.44vw) rotateY(360deg); }
+}
+
+.footer p {
+    font-family: "Alumni Sans";
+    font-weight: 700;
+    font-size: 7.64vw;
+}
